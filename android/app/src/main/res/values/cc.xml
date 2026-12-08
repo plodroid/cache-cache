@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cc_bg">#0E0E0C</color>
+    <string name="capacitor_background_geolocation_notification_channel_name">Game location</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_notif</string>
+</resources>

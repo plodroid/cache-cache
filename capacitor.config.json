@@ -1,0 +1,7 @@
+{
+  "appId": "dz.cachecache.app",
+  "appName": "Cache-Cache",
+  "webDir": "www",
+  "android": { "useLegacyBridge": true },
+  "plugins": { "CapacitorUpdater": { "autoUpdate": false } }
+}

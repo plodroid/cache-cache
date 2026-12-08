@@ -1,0 +1,20 @@
+{
+  "name": "cache-cache",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "npx --yes http-server www -p 5180 -c-1"
+  },
+  "dependencies": {
+    "@capacitor-community/background-geolocation": "^2.0.0",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capgo/capacitor-updater": "^9.0.6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "leaflet": "^1.9.4",
+    "@fontsource/barlow-condensed": "^5.1.0"
+  }
+}

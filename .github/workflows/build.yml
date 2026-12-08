@@ -1,0 +1,51 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: node test/rules.test.mjs
+      - run: npx cap sync android
+      - name: Build signed APK
+        env:
+          CC_STORE_PASS: ${{ secrets.CC_STORE_PASS }}
+          CC_KEYSTORE: ${{ runner.temp }}/release.jks
+        run: |
+          echo "${{ secrets.CC_KEYSTORE_B64 }}" | base64 -d > "$CC_KEYSTORE"
+          cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon -q
+      - name: Assemble download site
+        run: |
+          V=$(node -p "require('./www/v.json').version")
+          mkdir -p site
+          cp android/app/build/outputs/apk/release/app-release.apk site/cache-cache.apk
+          (cd www && zip -qr ../site/update-$V.zip .)
+          echo "{\"version\":\"$V\",\"zip\":\"update-$V.zip\"}" > site/version.json
+          sed "s/{{V}}/$V/g; s/{{MB}}/$(du -m site/cache-cache.apk | cut -f1)/g" page/index.html > site/index.html
+          ls -la site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

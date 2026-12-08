@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0e0e0c">
+<title>Cache-Cache</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+<div id="map"></div>
+
+<section id="home" class="screen">
+  <div class="radar" aria-hidden="true"><i></i><i></i><b></b><u style="--x:-70px;--y:40px;--d:1.42s"></u><u style="--x:110px;--y:-60px;--d:.62s"></u><u style="--x:-40px;--y:-140px;--d:.99s"></u></div>
+  <header class="brand">
+    <h1>Cache<br><span>Cache</span></h1>
+    <p>Hide &amp; seek, for real. Real streets, real GPS.</p>
+  </header>
+  <div class="home-form">
+    <label class="field" id="name-field"><span>Your name</span><input id="name" maxlength="20" autocomplete="off" spellcheck="false" placeholder="e.g. Yacine"></label>
+    <div class="mycode"><span>Your code</span><b id="mycode"></b></div>
+    <button id="btn-host" class="btn primary big">Host a game <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button id="btn-join" class="btn ghost big">Join with a code</button>
+  </div>
+  <footer id="ver"></footer>
+</section>
+
+<section id="lobby" class="screen">
+  <div class="map-hint" id="map-hint">Tap the map to move the zone</div>
+  <div class="sheet">
+    <div class="code-row">
+      <div><small>Lobby code</small><div id="code" class="code"></div></div>
+      <button id="btn-share" class="btn chip">Share</button>
+    </div>
+    <h3>Players <span id="pcount"></span></h3>
+    <ul id="plist" class="plist"></ul>
+    <h3>Rules <span id="rules-note"></span></h3>
+    <div id="rules" class="rules"></div>
+  </div>
+  <div class="dock"><button id="btn-leave" class="btn ghost">Leave</button><button id="btn-start" class="btn primary">Start game</button></div>
+</section>
+
+<section id="game" class="screen">
+  <div class="hud-top">
+    <div class="hud-row"><span id="role" class="role"></span><span id="clock" class="clock">00:00</span><span id="net" class="net"></span></div>
+    <div class="hud-chips"><span id="c-ping" class="hc"></span><span id="c-zone" class="hc"></span></div>
+  </div>
+  <div id="outbar" class="outbar"><b id="out-t"></b></div>
+  <div class="hud-bottom">
+    <div id="talking" class="talking"></div>
+    <button id="btn-players" class="fab wide"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3 2.4 3.5 5.2"/></svg><b id="c-left"></b></button>
+    <button id="ptt" class="ptt"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hold</span></button>
+    <div class="fab-col">
+      <button id="btn-layer" class="fab" aria-label="Map style"><svg viewBox="0 0 24 24"><path d="M12 3 2 8.5 12 14l10-5.5zM2 13.5 12 19l10-5.5"/></svg></button>
+      <button id="btn-me" class="fab" aria-label="Center on me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<div id="count" class="overlay count"><small id="count-k">Get ready</small><div id="count-n" class="big-n"></div></div>
+<div id="reveal" class="overlay reveal"><small>You are a</small><h2 id="reveal-role"></h2><p id="reveal-sub"></p></div>
+<div id="eyes" class="overlay eyes"><small>You're seeking</small><h2>Eyes closed</h2><div id="eyes-n" class="big-n"></div><p>Hiders are running. Map unlocks at zero.</p></div>
+<div id="end" class="overlay end">
+  <small>Game over</small><h2 id="end-t"></h2><p id="end-p"></p>
+  <ul id="end-list" class="plist"></ul>
+  <div class="row"><button id="btn-end-leave" class="btn ghost">Leave</button><button id="btn-again" class="btn primary">Play again</button></div>
+</div>
+
+<div id="m-players" class="modal"><div class="card"><h3>Players</h3><ul id="glist" class="plist"></ul><div class="row"><button id="btn-quit" class="btn ghost">Leave game</button><button class="btn primary" data-close>Close</button></div></div></div>
+<div id="m-ask" class="modal"><div class="card"><h3 id="ask-t"></h3><p id="ask-p"></p><div class="row"><button class="btn ghost" data-close>Cancel</button><button id="ask-ok" class="btn primary"></button></div></div></div>
+<div id="m-join" class="modal"><div class="card"><h3>Join a game</h3><p>Ask the host for their 6-character code.</p><input id="join-code" class="code-input" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="······"><div class="row"><button class="btn ghost" data-close>Cancel</button><button id="btn-join-go" class="btn primary">Join</button></div></div></div>
+
+<div id="toasts"></div>
+<div id="update" class="update"><span id="update-t"></span><button id="btn-update" class="btn primary">Restart</button></div>
+
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

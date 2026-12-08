@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "web", "runtimeExecutable": "npx", "runtimeArgs": ["--yes", "http-server", "www", "-p", "5180", "-c-1", "-s"], "port": 5180 }
+  ]
+}
